@@ -48,3 +48,6 @@ coverage/
 .temp/
 .tmp/
 .eslintcache
+
+# Generated Nuxt test setup state
+apps/web-nuxt/.nuxtrc
