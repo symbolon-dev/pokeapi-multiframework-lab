@@ -5,6 +5,10 @@ import { usePokemonUrlState } from '../composables/usePokemonUrlState';
 
 const { searchTerm, selectedTypes, generation, sortOrder, hasNonDefaultValues, resetFilters } = usePokemonUrlState();
 
+const listResetKey = computed(() =>
+    [searchTerm.value, selectedTypes.value.join(','), generation.value, sortOrder.value].join('|'),
+);
+
 const { data: generations } = useFetch<number[]>('/api/generations');
 const { data: types } = useFetch<string[]>('/api/types');
 
@@ -53,6 +57,7 @@ const { allPokemon, hasNextPage, isFetchingNextPage, fetchNextPage, status, erro
 
         <PokemonListVirtualList
             :all-pokemon="allPokemon"
+            :reset-key="listResetKey"
             :has-next-page="hasNextPage"
             :is-fetching-next-page="isFetchingNextPage"
             :fetch-next-page="fetchNextPage"
