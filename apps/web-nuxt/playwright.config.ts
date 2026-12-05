@@ -20,7 +20,7 @@ export default defineConfig({
         },
     ],
     projects: [
-        // Use the locally installed Chrome instead of downloading Playwright browsers.
-        { name: 'chromium', use: { ...devices['Desktop Chrome'], channel: 'chrome' } },
+        // Local runs use the installed Chrome; CI installs Playwright's Chromium.
+        { name: 'chromium', use: { ...devices['Desktop Chrome'], ...(process.env.CI ? {} : { channel: 'chrome' }) } },
     ],
 });
