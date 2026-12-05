@@ -53,7 +53,9 @@ export function usePokemonQuery(
         placeholderData: keepPreviousData,
         staleTime: 30_000, // 30 seconds
         gcTime: 5 * 60_000, // 5 minutes
-        retry: 2,
+        // The API warms its cache before listening; retry through a cold start.
+        retry: 5,
+        retryDelay: (attemptIndex: number) => Math.min(1_000 * 2 ** attemptIndex, 8_000),
     });
 
     const allPokemon = computed(() =>

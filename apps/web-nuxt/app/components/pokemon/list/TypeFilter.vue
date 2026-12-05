@@ -25,11 +25,12 @@ function toggleType(type: string) {
 </script>
 
 <template>
-    <div>
+    <div data-testid="type-filter">
         <div class="flex flex-wrap gap-2">
             <Button
                 v-for="type in types"
                 :key="type"
+                :aria-label="type"
                 variant="ghost"
                 :disabled="!selectedTypes.includes(type) && selectedTypes.length >= 2"
                 class="h-auto rounded-full p-0"

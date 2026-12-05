@@ -20,6 +20,7 @@ export default defineConfig({
         },
     ],
     projects: [
-        { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+        // Use the locally installed Chrome instead of downloading Playwright browsers.
+        { name: 'chromium', use: { ...devices['Desktop Chrome'], channel: 'chrome' } },
     ],
 });

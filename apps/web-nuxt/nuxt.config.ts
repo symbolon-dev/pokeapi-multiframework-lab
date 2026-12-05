@@ -81,13 +81,11 @@ export default defineNuxtConfig({
         public: {},
     },
 
+    // Page ISR only. API proxy routes stay dynamic: route-level caching there
+    // wraps the handler in a synthetic request (breaks getQuery) and adds a
+    // stale second cache in front of Hono's in-memory data.
     routeRules: {
         '/': { isr: 86_400 }, // 24h
-        '/api/generations': { isr: 86_400 }, // 24h
-        '/api/types': { isr: 86_400 }, // 24h
-        '/api/type/**': { isr: 86_400 }, // 24h
-        '/api/pokemon/**': { isr: 86_400 }, // 24h
-        '/api/search': { swr: 30 }, // 30s
     },
 
     vite: {
