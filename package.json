@@ -11,6 +11,7 @@
         "lint:fix": "pnpm --filter './apps/*' run lint:fix",
         "typecheck": "pnpm --filter './apps/*' run typecheck",
         "check": "pnpm --filter './apps/*' run lint && pnpm --filter './apps/*' run typecheck",
+        "test": "pnpm --filter './apps/*' --if-present run test",
         "clean": "pnpm run --filter './apps/*' --filter './packages/*' run clean",
         "prepare": "husky"
     },
