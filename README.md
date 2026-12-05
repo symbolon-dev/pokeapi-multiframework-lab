@@ -11,7 +11,6 @@ Testing and comparing different web frameworks by building the same app with eac
 - Nuxt
 - SvelteKit
 - TanStack Start
-- Astro.js (Comparison web app)
 
 ### Backend API
 

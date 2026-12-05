@@ -10,7 +10,6 @@ updates:
       frameworks:
         patterns:
           - "nuxt"
-          - "astro"
           - "@sveltejs/kit"
           - "@sveltejs/adapter-cloudflare"
           - "@sveltejs/vite-plugin-svelte"
@@ -23,8 +22,6 @@ updates:
           - "svelte-check"
           - "vue"
           - "vue-router"
-          - "@astrojs/check"
-          - "@astrojs/tailwind"
 
       # Vite ecosystem (catalog)
       vite:

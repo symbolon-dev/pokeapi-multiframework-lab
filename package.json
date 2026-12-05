@@ -18,8 +18,7 @@
         "apps/api-hono/**/*.{js,ts}": "pnpm --filter ./apps/api-hono run lint:fix",
         "apps/web-nuxt/**/*.{js,ts,vue}": "pnpm --filter ./apps/web-nuxt run lint:fix",
         "apps/web-sveltekit/**/*.{js,ts,svelte}": "pnpm --filter ./apps/web-sveltekit run lint:fix",
-        "apps/web-tanstack-start/**/*.{js,jsx,ts,tsx}": "pnpm --filter ./apps/web-tanstack-start run lint:fix",
-        "apps/comparison-astro/**/*.{js,ts,astro}": "pnpm --filter ./apps/comparison-astro run lint:fix"
+        "apps/web-tanstack-start/**/*.{js,jsx,ts,tsx}": "pnpm --filter ./apps/web-tanstack-start run lint:fix"
     },
     "devDependencies": {
         "husky": "^9.1.7",
