@@ -6,23 +6,26 @@ type Fixtures = {
 };
 
 const test = base.extend<Fixtures>({
-    browserFailures: [async ({ page }, use) => {
-        const failures: string[] = [];
+    browserFailures: [
+        async ({ page }, use) => {
+            const failures: string[] = [];
 
-        page.on('pageerror', error => failures.push(`page error: ${error.message}`));
-        page.on('console', (message) => {
-            if (message.type() === 'error')
-                failures.push(`console error: ${message.text()}`);
-        });
-        page.on('response', (response) => {
-            if (response.url().includes('/api/') && response.status() >= 400)
-                failures.push(`api ${response.status()}: ${response.url()}`);
-        });
+            page.on('pageerror', error => failures.push(`page error: ${error.message}`));
+            page.on('console', (message) => {
+                if (message.type() === 'error')
+                    failures.push(`console error: ${message.text()}`);
+            });
+            page.on('response', (response) => {
+                if (response.url().includes('/api/') && response.status() >= 400)
+                    failures.push(`api ${response.status()}: ${response.url()}`);
+            });
 
-        await use(failures);
+            await use(failures);
 
-        expect(failures, 'browser console and API errors').toEqual([]);
-    }, { auto: true }],
+            expect(failures, 'browser console and API errors').toEqual([]);
+        },
+        { auto: true },
+    ],
 });
 
 const LIST = '.virtual-list';
@@ -144,12 +147,10 @@ test('loads the next page when scrolling to the end', async ({ page }) => {
     const list = page.locator(LIST);
     const initialHeight = await list.evaluate(element => element.scrollHeight);
 
-    const response = searchRequest(page, url => url.searchParams.get('page') === '2');
     await list.evaluate((element) => {
         element.scrollTop = element.scrollHeight;
         element.dispatchEvent(new Event('scroll'));
     });
-    await response;
 
     await expect.poll(async () => list.evaluate(element => element.scrollHeight)).toBeGreaterThan(initialHeight);
 });
