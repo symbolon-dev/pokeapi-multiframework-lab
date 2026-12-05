@@ -28,6 +28,7 @@
         "@nuxt/icon": "catalog:",
         "@nuxt/image": "catalog:",
         "@nuxtjs/color-mode": "catalog:",
+        "@repo/styles": "workspace:*",
         "@repo/types": "workspace:*",
         "@tanstack/vue-query": "catalog:",
         "@tanstack/vue-virtual": "catalog:",

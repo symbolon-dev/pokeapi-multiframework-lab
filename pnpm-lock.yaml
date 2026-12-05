@@ -358,6 +358,9 @@ importers:
       '@nuxtjs/color-mode':
         specifier: 'catalog:'
         version: 4.0.0(magicast@0.5.2)
+      '@repo/styles':
+        specifier: workspace:*
+        version: link:../../packages/styles
       '@repo/types':
         specifier: workspace:*
         version: link:../../packages/types

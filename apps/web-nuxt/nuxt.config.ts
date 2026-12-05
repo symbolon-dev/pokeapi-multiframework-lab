@@ -1,6 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 // import process from 'node:process';
-import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import svgLoader from 'vite-svg-loader';
 
@@ -93,12 +92,6 @@ export default defineNuxtConfig({
 
     vite: {
         plugins: [tailwindcss(), svgLoader()],
-        resolve: {
-            alias: {
-                // Workspaces don't create node_modules symlinks — postcss-import needs this for CSS @import
-                '@repo/styles': fileURLToPath(new URL('../../packages/styles/src', import.meta.url)),
-            },
-        },
         build: {
             sourcemap: false,
         },
