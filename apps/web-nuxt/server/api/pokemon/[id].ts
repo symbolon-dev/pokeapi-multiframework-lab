@@ -1,3 +1,5 @@
+import type { PokemonDetail } from '@repo/types';
+
 export default defineEventHandler(async (event) => {
     const id = getRouterParam(event, 'id');
     if (id == null || id.trim() === '') {
@@ -7,7 +9,8 @@ export default defineEventHandler(async (event) => {
         });
     }
     try {
-        return await $fetch(`http://localhost:8000/api/pokemon/${id}`);
+        const apiBaseUrl = useRuntimeConfig(event).apiBaseUrl;
+        return await $fetch<PokemonDetail>(`${apiBaseUrl}/api/pokemon/${id}`);
     }
     catch (error: unknown) {
         const err = error as { statusCode?: number; status?: number; statusMessage?: string; message?: string };

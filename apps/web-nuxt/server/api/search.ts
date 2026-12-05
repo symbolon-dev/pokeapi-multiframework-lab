@@ -1,3 +1,5 @@
+import type { PokemonPage } from '@repo/types';
+
 function toParamTuples(key: string, value: unknown): [string, string][] {
     if (Array.isArray(value))
         return value.map(v => [key, String(v)]);
@@ -8,11 +10,12 @@ function toParamTuples(key: string, value: unknown): [string, string][] {
 
 export default defineEventHandler(async (event) => {
     try {
+        const apiBaseUrl = useRuntimeConfig(event).apiBaseUrl;
         const query = getQuery(event);
         const params = new URLSearchParams(
             Object.entries(query).flatMap(([key, value]) => toParamTuples(key, value)),
         );
-        return await $fetch(`http://localhost:8000/api/pokemon?${params.toString()}`);
+        return await $fetch<PokemonPage>(`${apiBaseUrl}/api/pokemon?${params.toString()}`);
     }
     catch (error: unknown) {
         const err = error as { statusCode?: number; status?: number; statusMessage?: string; message?: string };

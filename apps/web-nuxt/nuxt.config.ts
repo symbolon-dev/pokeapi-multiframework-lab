@@ -78,6 +78,7 @@ export default defineNuxtConfig({
     },
 
     runtimeConfig: {
+        apiBaseUrl: 'http://localhost:8000',
         public: {},
     },
 
