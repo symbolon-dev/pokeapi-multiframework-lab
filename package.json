@@ -5,7 +5,9 @@
     "private": true,
     "packageManager": "pnpm@11.13.1",
     "scripts": {
-        "dev": "pnpm --parallel --filter './apps/*' run dev",
+        "dev": "pnpm --parallel --filter @repo/api-hono --filter @repo/nuxt run dev",
+        "dev:svelte": "pnpm --filter @repo/svelte run dev",
+        "dev:tanstack": "pnpm --filter @repo/tanstack run dev",
         "build": "pnpm --filter './apps/*' run build",
         "lint": "pnpm --filter './apps/*' run lint",
         "lint:fix": "pnpm --filter './apps/*' run lint:fix",
