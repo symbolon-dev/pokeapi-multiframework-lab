@@ -24,8 +24,7 @@
         "nitro": "catalog:",
         "react": "catalog:",
         "react-dom": "catalog:",
-        "tailwindcss": "catalog:",
-        "vite-tsconfig-paths": "catalog:"
+        "tailwindcss": "catalog:"
     },
     "devDependencies": {
         "@antfu/eslint-config": "catalog:",
