@@ -1,101 +1,54 @@
 version: 2
 updates:
-  # Root – Workspace-level dependencies & Catalog
+  # Central pnpm workspace, lockfile and catalogs
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "weekly"
     groups:
-      # Framework versions (catalog entries)
-      frameworks:
+      nuxt:
         patterns:
           - "nuxt"
-          - "@sveltejs/kit"
-          - "@sveltejs/adapter-cloudflare"
-          - "@sveltejs/vite-plugin-svelte"
-          - "@tanstack/react-start"
-          - "@tanstack/react-router"
-          - "@tanstack/react-router-devtools"
-          - "@tanstack/react-router-ssr-query"
-          - "@tanstack/router-plugin"
-          - "svelte"
-          - "svelte-check"
+          - "@nuxt/eslint"
+          - "@nuxt/fonts"
+          - "@nuxt/hints"
+          - "@nuxt/icon"
+          - "@nuxt/image"
+          - "@nuxtjs/*"
           - "vue"
           - "vue-router"
+          - "@vueuse/*"
+          - "@lucide/vue"
+          - "@tanstack/vue-query"
+          - "@tanstack/vue-virtual"
+          - "reka-ui"
+          - "dayjs-nuxt"
+          - "shadcn-nuxt"
 
-      # Vite ecosystem (catalog)
-      vite:
+      svelte:
         patterns:
-          - "vite"
-          - "vitest"
-          - "@vitejs/*"
-          - "vite-tsconfig-paths"
+          - "svelte"
+          - "svelte-check"
+          - "@sveltejs/*"
           - "vite-plugin-devtools-json"
-          - "vite-svg-loader"
+          - "wrangler"
 
-      # React ecosystem
-      react:
+      tanstack:
         patterns:
+          - "@tanstack/react-*"
+          - "@tanstack/router-plugin"
+          - "@tanstack/devtools-vite"
+          - "@tanstack/eslint-plugin-*"
           - "react"
           - "react-dom"
           - "@types/react"
           - "@types/react-dom"
+          - "@vitejs/plugin-react"
           - "babel-plugin-react-compiler"
           - "lucide-react"
-
-      # Vue ecosystem
-      vue-ecosystem:
-        patterns:
-          - "@vueuse/*"
-          - "@lucide/vue"
-          - "reka-ui"
-
-      # Nuxt modules
-      nuxt-modules:
-        patterns:
-          - "@nuxt/*"
-          - "@nuxtjs/*"
-          - "dayjs-nuxt"
-          - "shadcn-nuxt"
-
-      # Development tools (catalog)
-      devtools:
-        patterns:
-          - "typescript"
-          - "eslint"
-          - "@antfu/eslint-config"
-          - "eslint-plugin-*"
-          - "typescript-eslint"
-          - "@eslint/*"
-          - "globals"
-
-      # TailwindCSS (catalog)
-      tailwind:
-        patterns:
-          - "tailwindcss"
-          - "@tailwindcss/*"
-          - "tw-animate-css"
-
-      # Utilities (catalog)
-      utilities:
-        patterns:
-          - "clsx"
-          - "tailwind-merge"
-          - "class-variance-authority"
-
-      # Testing
-      testing:
-        patterns:
-          - "vitest"
-          - "@testing-library/*"
-          - "@vue/test-utils"
-          - "@playwright/test"
-          - "playwright-core"
-          - "happy-dom"
-          - "jsdom"
+          - "nitro"
           - "web-vitals"
 
-      # Hono backend
       hono:
         patterns:
           - "hono"
@@ -108,17 +61,46 @@ updates:
           - "zod"
           - "lodash-es"
           - "@types/lodash-es"
+          - "tsx"
 
-      # Server & deployment
-      server:
+      shared-tooling:
         patterns:
-          - "nitro"
-          - "wrangler"
+          - "typescript"
+          - "@types/node"
+          - "eslint"
+          - "@antfu/eslint-config"
+          - "eslint-plugin-*"
+          - "typescript-eslint"
+          - "@eslint/*"
+          - "globals"
+          - "vite"
+          - "vite-tsconfig-paths"
+          - "vite-svg-loader"
+          - "tailwindcss"
+          - "@tailwindcss/*"
+          - "tw-animate-css"
+          - "clsx"
+          - "tailwind-merge"
+          - "class-variance-authority"
 
-      # Root workspace tools
-      root-tooling:
+      testing:
+        patterns:
+          - "vitest"
+          - "@nuxt/test-utils"
+          - "@testing-library/*"
+          - "@vue/test-utils"
+          - "@playwright/test"
+          - "playwright-core"
+          - "happy-dom"
+          - "jsdom"
+
+      root:
         patterns:
           - "husky"
           - "lint-staged"
           - "esbuild"
-          - "@types/node"
+
+      # Group newly introduced dependencies until they receive a dedicated group
+      misc:
+        patterns:
+          - "*"
