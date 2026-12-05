@@ -8,8 +8,8 @@
     "keywords": [],
     "main": "src/index.ts",
     "scripts": {
-        "dev": "node --watch src/index.ts",
-        "start": "node src/index.ts",
+        "dev": "tsx watch src/index.ts",
+        "start": "tsx src/index.ts",
         "lint": "eslint .",
         "lint:fix": "eslint . --fix",
         "typecheck": "tsc --noEmit",
@@ -27,6 +27,7 @@
         "pino": "catalog:",
         "pino-pretty": "catalog:",
         "sharp": "catalog:",
+        "tsx": "catalog:",
         "zod": "catalog:"
     },
     "devDependencies": {
