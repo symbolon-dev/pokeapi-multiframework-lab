@@ -55,7 +55,7 @@ catalog:
   eslint-plugin-svelte: ^3.14.0
   eslint-plugin-vuejs-accessibility: ^2.4.1
   globals: ^17.5.0
-  happy-dom: ^20.8.9
+  happy-dom: ^21.0.4
   hono: ^4.10.4
   hono-pino: ^0.10.3
   jsdom: ^29.0.2
