@@ -1,219 +1,105 @@
 version: 2
 updates:
-  # Root – Tooling (husky, lint-staged, eslint, @antfu/eslint-config)
+  # Central pnpm workspace, lockfile and catalogs
   - package-ecosystem: "npm"
     directory: "/"
-    schedule:
-      interval: "weekly"
-    groups:
-      root-tooling:
-        patterns:
-          - "husky"
-          - "lint-staged"
-          - "eslint"
-          - "@antfu/eslint-config"
-          - "@types/bun"
-          - "esbuild"
-
-  # BFF – Hono
-  - package-ecosystem: "npm"
-    directory: "/apps/api-hono"
-    schedule:
-      interval: "weekly"
-    groups:
-      hono:
-        patterns:
-          - "hono"
-          - "@hono/*"
-          - "hono-pino"
-      logging:
-        patterns:
-          - "pino"
-          - "pino-pretty"
-      zod:
-        patterns:
-          - "zod"
-      image-processing:
-        patterns:
-          - "sharp"
-          - "colorthief"
-      tooling:
-        patterns:
-          - "typescript"
-          - "eslint"
-          - "@antfu/eslint-config"
-          - "@types/*"
-          - "lodash-es"
-
-  # Next.js
-  - package-ecosystem: "npm"
-    directory: "/apps/web-next"
-    schedule:
-      interval: "weekly"
-    groups:
-      next:
-        patterns:
-          - "next"
-          - "eslint-config-next"
-      react:
-        patterns:
-          - "react"
-          - "react-dom"
-          - "@types/react"
-          - "@types/react-dom"
-      tailwind:
-        patterns:
-          - "tailwindcss"
-          - "@tailwindcss/*"
-          - "eslint-plugin-better-tailwindcss"
-      tooling:
-        patterns:
-          - "typescript"
-          - "eslint"
-          - "@antfu/eslint-config"
-          - "@eslint-react/eslint-plugin"
-          - "@tanstack/eslint-plugin-query"
-          - "babel-plugin-react-compiler"
-          - "@types/node"
-
-  # Nuxt
-  - package-ecosystem: "npm"
-    directory: "/apps/web-nuxt"
     schedule:
       interval: "weekly"
     groups:
       nuxt:
         patterns:
           - "nuxt"
-          - "@nuxt/*"
+          - "@nuxt/eslint"
+          - "@nuxt/fonts"
+          - "@nuxt/hints"
+          - "@nuxt/icon"
+          - "@nuxt/image"
           - "@nuxtjs/*"
-          - "dayjs-nuxt"
-          - "shadcn-nuxt"
-      vue:
-        patterns:
           - "vue"
           - "vue-router"
-          - "reka-ui"
           - "@vueuse/*"
           - "@lucide/vue"
-      tanstack:
-        patterns:
           - "@tanstack/vue-query"
           - "@tanstack/vue-virtual"
-      tailwind:
-        patterns:
-          - "tailwindcss"
-          - "@tailwindcss/*"
-          - "tw-animate-css"
-          - "tailwind-merge"
-          - "eslint-plugin-better-tailwindcss"
-      testing:
-        patterns:
-          - "vitest"
-          - "@nuxt/test-utils"
-          - "@vue/test-utils"
-          - "@playwright/test"
-          - "playwright-core"
-          - "happy-dom"
-      tooling:
-        patterns:
-          - "typescript"
-          - "eslint"
-          - "@antfu/eslint-config"
-          - "eslint-plugin-format"
-          - "eslint-plugin-vuejs-accessibility"
-          - "vite-svg-loader"
-          - "class-variance-authority"
-          - "clsx"
+          - "reka-ui"
+          - "dayjs-nuxt"
+          - "shadcn-nuxt"
 
-  # SvelteKit
-  - package-ecosystem: "npm"
-    directory: "/apps/web-sveltekit"
-    schedule:
-      interval: "weekly"
-    groups:
       svelte:
         patterns:
           - "svelte"
-          - "@sveltejs/*"
           - "svelte-check"
-          - "eslint-plugin-svelte"
-      tailwind:
-        patterns:
-          - "tailwindcss"
-          - "@tailwindcss/*"
-          - "eslint-plugin-better-tailwindcss"
-      cloudflare:
-        patterns:
-          - "wrangler"
-      tooling:
-        patterns:
-          - "typescript"
-          - "typescript-eslint"
-          - "eslint"
-          - "@antfu/eslint-config"
-          - "@eslint/*"
-          - "vite"
+          - "@sveltejs/*"
           - "vite-plugin-devtools-json"
-          - "globals"
-          - "@types/node"
+          - "wrangler"
 
-  # TanStack Start
-  - package-ecosystem: "npm"
-    directory: "/apps/web-tanstack-start"
-    schedule:
-      interval: "weekly"
-    groups:
       tanstack:
         patterns:
-          - "@tanstack/*"
-      react:
-        patterns:
+          - "@tanstack/react-*"
+          - "@tanstack/router-plugin"
+          - "@tanstack/devtools-vite"
+          - "@tanstack/eslint-plugin-*"
           - "react"
           - "react-dom"
           - "@types/react"
           - "@types/react-dom"
           - "@vitejs/plugin-react"
-      tailwind:
+          - "babel-plugin-react-compiler"
+          - "lucide-react"
+          - "nitro"
+          - "web-vitals"
+
+      hono:
         patterns:
+          - "hono"
+          - "@hono/*"
+          - "hono-pino"
+          - "pino"
+          - "pino-pretty"
+          - "sharp"
+          - "colorthief"
+          - "zod"
+          - "lodash-es"
+          - "@types/lodash-es"
+          - "tsx"
+
+      shared-tooling:
+        patterns:
+          - "typescript"
+          - "@types/node"
+          - "eslint"
+          - "@antfu/eslint-config"
+          - "eslint-plugin-*"
+          - "typescript-eslint"
+          - "@eslint/*"
+          - "globals"
+          - "vite"
+          - "vite-svg-loader"
           - "tailwindcss"
           - "@tailwindcss/*"
-          - "eslint-plugin-better-tailwindcss"
+          - "tw-animate-css"
+          - "clsx"
+          - "tailwind-merge"
+          - "class-variance-authority"
+
       testing:
         patterns:
           - "vitest"
+          - "@nuxt/test-utils"
           - "@testing-library/*"
+          - "@vue/test-utils"
+          - "@playwright/test"
+          - "playwright-core"
+          - "happy-dom"
           - "jsdom"
-      tooling:
-        patterns:
-          - "typescript"
-          - "eslint"
-          - "@antfu/eslint-config"
-          - "vite"
-          - "vite-tsconfig-paths"
-          - "@types/node"
-          - "lucide-react"
-          - "web-vitals"
 
-  # Astro
-  - package-ecosystem: "npm"
-    directory: "/apps/comparison-astro"
-    schedule:
-      interval: "weekly"
-    groups:
-      astro:
+      root:
         patterns:
-          - "astro"
-          - "@astrojs/*"
-          - "eslint-plugin-astro"
-      tailwind:
+          - "husky"
+          - "lint-staged"
+          - "esbuild"
+
+      # Group newly introduced dependencies until they receive a dedicated group
+      misc:
         patterns:
-          - "tailwindcss"
-          - "@tailwindcss/*"
-          - "eslint-plugin-better-tailwindcss"
-      tooling:
-        patterns:
-          - "typescript"
-          - "eslint"
-          - "@antfu/eslint-config"
-          - "eslint-plugin-jsx-a11y"
+          - "*"

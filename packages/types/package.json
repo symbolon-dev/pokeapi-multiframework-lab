@@ -10,10 +10,10 @@
     "./pokemon-request": "./src/schemas/pokemon.request.ts"
   },
   "dependencies": {
-    "zod": "^4.1.12",
-    "@hono/zod-openapi": "^1.1.5"
+    "zod": "catalog:",
+    "@hono/zod-openapi": "catalog:"
   },
   "devDependencies": {
-    "typescript": "^6.0.2"
+    "typescript": "catalog:"
   }
 }

@@ -1,18 +1,47 @@
-function toParamTuples(key: string, value: unknown): [string, string][] {
-    if (Array.isArray(value))
-        return value.map(v => [key, String(v)]);
-    if (value !== undefined && value !== '')
-        return [[key, String(value)]];
-    return [];
+import type { PokemonPage } from '@repo/types';
+import { toParamTuples } from '../utils/query-params';
+
+type QueryEvent = {
+    url?: string;
+    path?: string;
+    req?: { url?: string };
+    node?: { req?: { url?: string } };
+};
+
+function getEventQuery(event: unknown): Record<string, string | string[]> {
+    const source = event as QueryEvent;
+    const requestUrl = source.url
+        ?? source.req?.url
+        ?? source.node?.req?.url
+        ?? source.path
+        ?? '';
+    const queryIndex = requestUrl.indexOf('?');
+    const search = queryIndex === -1 ? '' : requestUrl.slice(queryIndex + 1);
+
+    const query: Record<string, string | string[]> = {};
+    for (const [key, value] of new URLSearchParams(search)) {
+        const existing = query[key];
+        if (existing === undefined) {
+            query[key] = value;
+        }
+        else if (Array.isArray(existing)) {
+            existing.push(value);
+        }
+        else {
+            query[key] = [existing, value];
+        }
+    }
+    return query;
 }
 
 export default defineEventHandler(async (event) => {
     try {
-        const query = getQuery(event);
+        const apiBaseUrl = useRuntimeConfig(event).apiBaseUrl;
+        const query = getEventQuery(event);
         const params = new URLSearchParams(
             Object.entries(query).flatMap(([key, value]) => toParamTuples(key, value)),
         );
-        return await $fetch(`http://localhost:8000/api/pokemon?${params.toString()}`);
+        return await $fetch<PokemonPage>(`${apiBaseUrl}/api/pokemon?${params.toString()}`);
     }
     catch (error: unknown) {
         const err = error as { statusCode?: number; status?: number; statusMessage?: string; message?: string };

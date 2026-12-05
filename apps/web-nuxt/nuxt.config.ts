@@ -1,6 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 // import process from 'node:process';
-import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import svgLoader from 'vite-svg-loader';
 
@@ -78,26 +77,19 @@ export default defineNuxtConfig({
     },
 
     runtimeConfig: {
+        apiBaseUrl: 'http://localhost:8000',
         public: {},
     },
 
+    // Page ISR only. API proxy routes stay dynamic: route-level caching there
+    // wraps the handler in a synthetic request (breaks getQuery) and adds a
+    // stale second cache in front of Hono's in-memory data.
     routeRules: {
-        '/': { prerender: true },
-        '/api/generations': { prerender: true },
-        '/api/types': { prerender: true },
-        '/api/type/**': { isr: 86_400 }, // 24h
-        '/api/pokemon/**': { isr: 86_400 }, // 24h
-        '/api/search': { swr: 30 }, // 30s
+        '/': { isr: 86_400 }, // 24h
     },
 
     vite: {
         plugins: [tailwindcss(), svgLoader()],
-        resolve: {
-            alias: {
-                // Workspaces don't create node_modules symlinks — postcss-import needs this for CSS @import
-                '@repo/styles': fileURLToPath(new URL('../../packages/styles/src', import.meta.url)),
-            },
-        },
         build: {
             sourcemap: false,
         },

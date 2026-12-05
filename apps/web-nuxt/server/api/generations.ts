@@ -1,6 +1,9 @@
-export default defineEventHandler(async () => {
+import type { GenerationsResponse } from '@repo/types';
+
+export default defineEventHandler(async (event) => {
+    const apiBaseUrl = useRuntimeConfig(event).apiBaseUrl;
     try {
-        return await $fetch('http://localhost:8000/api/pokemon/generations');
+        return await $fetch<GenerationsResponse>(`${apiBaseUrl}/api/pokemon/generations`);
     }
     catch (error: unknown) {
         const err = error as { statusCode?: number; status?: number; statusMessage?: string; message?: string };

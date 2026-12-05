@@ -3,6 +3,7 @@ import type { Pokemon } from '@repo/types';
 
 type Props = {
     allPokemon: Pokemon[];
+    resetKey: string;
     hasNextPage: boolean;
     isFetchingNextPage: boolean;
     fetchNextPage: () => void;
@@ -29,6 +30,7 @@ onMounted(() => {
 });
 
 const allPokemonRef = toRef(props, 'allPokemon');
+const resetKeyRef = toRef(props, 'resetKey');
 const hasNextPageRef = toRef(props, 'hasNextPage');
 const isFetchingNextPageRef = toRef(props, 'isFetchingNextPage');
 
@@ -40,6 +42,7 @@ const { virtualItems, totalSize } = usePokemonVirtualizer(
     () => props.fetchNextPage(),
     columns,
     containerWidth,
+    resetKeyRef,
 );
 
 const columnWidth = computed(() => containerWidth.value / columns.value);

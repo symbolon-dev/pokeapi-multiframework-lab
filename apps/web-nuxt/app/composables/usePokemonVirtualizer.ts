@@ -9,6 +9,7 @@ export function usePokemonVirtualizer(
     fetchNextPage: () => unknown,
     lanes: Ref<number>,
     containerWidth: Ref<number>,
+    resetKey: Ref<string>,
 ) {
     const savedScrollPosition = ref(0);
     const hasRestored = ref(false);
@@ -48,6 +49,13 @@ export function usePokemonVirtualizer(
 
     onActivated(() => {
         hasRestored.value = false;
+    });
+
+    watch(resetKey, () => {
+        savedScrollPosition.value = 0;
+        if (parentRef.value) {
+            parentRef.value.scrollTop = 0;
+        }
     });
 
     watch([lanes, containerWidth], async () => {

@@ -1,13 +1,26 @@
-import type { ConfigOptions } from '@nuxt/test-utils/playwright';
 import { defineConfig, devices } from '@playwright/test';
 
-export default defineConfig<ConfigOptions>({
+export default defineConfig({
+    testDir: './test/playwright',
     use: {
-        nuxt: {
-            rootDir: './',
-        },
+        baseURL: 'http://localhost:3001',
     },
+    webServer: [
+        {
+            command: 'pnpm --filter @repo/api-hono run start',
+            url: 'http://localhost:8000/health',
+            timeout: 120_000,
+            reuseExistingServer: !process.env.CI,
+        },
+        {
+            command: 'pnpm run dev',
+            url: 'http://localhost:3001',
+            timeout: 120_000,
+            reuseExistingServer: !process.env.CI,
+        },
+    ],
     projects: [
-        { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+        // Use the locally installed Chrome instead of downloading Playwright browsers.
+        { name: 'chromium', use: { ...devices['Desktop Chrome'], channel: 'chrome' } },
     ],
 });

@@ -1,4 +1,7 @@
+import type { TypeData } from '@repo/types';
+
 export default defineEventHandler(async (event) => {
+    const apiBaseUrl = useRuntimeConfig(event).apiBaseUrl;
     const type = getRouterParam(event, 'type');
-    return $fetch(`http://localhost:8000/api/pokemon/types/${type}`);
+    return $fetch<TypeData>(`${apiBaseUrl}/api/pokemon/types/${type}`);
 });
