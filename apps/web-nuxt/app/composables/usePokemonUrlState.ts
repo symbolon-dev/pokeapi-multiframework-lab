@@ -1,4 +1,4 @@
-import type { SortOrder } from '@repo/types';
+import type { SortOrder } from '@repo/types/pokemon-filters';
 import type { LocationQueryValue } from 'vue-router';
 import { useDebounceFn } from '@vueuse/core';
 import { useRoute, useRouter } from 'vue-router';

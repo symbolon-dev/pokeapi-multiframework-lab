@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
     "./pokemon": "./src/schemas/pokemon.schema.ts",
     "./pokemon-external": "./src/schemas/pokemon.external.ts",
+    "./pokemon-filters": "./src/pokemon-filters.ts",
     "./pokemon-request": "./src/schemas/pokemon.request.ts"
   },
   "dependencies": {

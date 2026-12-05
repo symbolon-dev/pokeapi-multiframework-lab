@@ -1,4 +1,5 @@
-import type { Pokemon, PokemonDetails } from '@repo/types';
+import type { Pokemon } from '@repo/types/pokemon';
+import type { PokemonDetails } from '@repo/types/pokemon-external';
 
 import { extractDominantColor } from '@/lib/color';
 import { mapEvolutionChain } from './evolution';

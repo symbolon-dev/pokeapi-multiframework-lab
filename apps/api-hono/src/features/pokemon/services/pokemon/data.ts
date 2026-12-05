@@ -1,6 +1,7 @@
-import type { Pokemon, PokemonDetails } from '@repo/types';
+import type { Pokemon } from '@repo/types/pokemon';
+import type { PokemonDetails } from '@repo/types/pokemon-external';
 
-import { EvolutionSchema, GenerationsListSchema, PokemonDetailsSchema, PokemonSpeciesSchema } from '@repo/types';
+import { EvolutionSchema, GenerationsListSchema, PokemonDetailsSchema, PokemonSpeciesSchema } from '@repo/types/pokemon-external';
 import { fetchJson, POKEAPI_BASE_URL } from '@/features/pokemon/utils/fetcher';
 import { logger } from '@/lib/logger';
 import { loadGenerationPokemon } from '../generations/data';

@@ -1,4 +1,4 @@
-import type { PokemonPage } from '@repo/types';
+import type { PokemonPage } from '@repo/types/pokemon';
 import { toParamTuples } from '../utils/query-params';
 
 type QueryEvent = {

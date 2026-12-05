@@ -1,4 +1,5 @@
-import type { Filters, PokemonPage, SortOrder } from '@repo/types';
+import type { PokemonPage } from '@repo/types/pokemon';
+import type { Filters, SortOrder } from '@repo/types/pokemon-filters';
 import type { Ref } from 'vue';
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/vue-query';
 import { refDebounced } from '@vueuse/core';

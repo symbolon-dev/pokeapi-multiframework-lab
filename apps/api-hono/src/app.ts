@@ -1,4 +1,4 @@
-import type { Pokemon, TypeData } from '@repo/types';
+import type { Pokemon, TypeData } from '@repo/types/pokemon';
 import type { PinoLogger } from 'hono-pino';
 import { swaggerUI } from '@hono/swagger-ui';
 import { OpenAPIHono } from '@hono/zod-openapi';

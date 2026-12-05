@@ -1,6 +1,6 @@
-import type { TypeData } from '@repo/types';
+import type { TypeData } from '@repo/types/pokemon';
 
-import { TypeDetailsApiSchema } from '@repo/types';
+import { TypeDetailsApiSchema } from '@repo/types/pokemon-external';
 import { fetchJson, POKEAPI_BASE_URL } from '@/features/pokemon/utils/fetcher';
 import { cacheGet, cacheSet } from '@/lib/cache';
 import { logger } from '@/lib/logger';

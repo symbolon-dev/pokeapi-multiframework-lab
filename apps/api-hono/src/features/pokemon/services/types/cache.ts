@@ -1,4 +1,4 @@
-import type { TypeData } from '@repo/types';
+import type { TypeData } from '@repo/types/pokemon';
 
 import { logger } from '@/lib/logger';
 import { fetchTypeDetails } from './data';

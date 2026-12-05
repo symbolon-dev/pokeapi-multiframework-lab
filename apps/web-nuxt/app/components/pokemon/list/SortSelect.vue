@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SortOrder } from '@repo/types';
+import type { SortOrder } from '@repo/types/pokemon-filters';
 import type { AcceptableValue } from 'reka-ui';
 
 type Props = {

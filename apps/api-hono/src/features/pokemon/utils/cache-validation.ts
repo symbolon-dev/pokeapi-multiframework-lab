@@ -1,4 +1,4 @@
-import type { Pokemon } from '@repo/types';
+import type { Pokemon } from '@repo/types/pokemon';
 import type { Context } from 'hono';
 
 export function validatePokemonCache(

@@ -1,4 +1,4 @@
-import type { TypeData } from '@repo/types';
+import type { TypeData } from '@repo/types/pokemon';
 import { ALL_TYPES } from './cache';
 
 export type TypeEffectiveness = {

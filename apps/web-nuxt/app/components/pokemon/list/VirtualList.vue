@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Pokemon } from '@repo/types';
+import type { Pokemon } from '@repo/types/pokemon';
 
 type Props = {
     allPokemon: Pokemon[];

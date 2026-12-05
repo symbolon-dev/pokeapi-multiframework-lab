@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { EvolutionNode, EvolutionRequirement, PokemonDetail } from '@repo/types';
+import type { EvolutionNode, EvolutionRequirement, PokemonDetail } from '@repo/types/pokemon';
 import { ArrowRight } from '@lucide/vue';
 
 type Props = {

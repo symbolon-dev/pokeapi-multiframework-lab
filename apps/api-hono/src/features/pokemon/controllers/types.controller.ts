@@ -1,4 +1,4 @@
-import type { Pokemon, TypeData } from '@repo/types';
+import type { Pokemon, TypeData } from '@repo/types/pokemon';
 
 import type { Context } from 'hono';
 import { fetchTypeDetails } from '@/features/pokemon/services/types/data';

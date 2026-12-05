@@ -1,5 +1,6 @@
 import { createRoute, OpenAPIHono } from '@hono/zod-openapi';
-import { ErrorResponseSchema, PokemonIdParamSchema, PokemonListQuerySchema, PokemonPageSchema, PokemonSchema } from '@repo/types';
+import { PokemonPageSchema, PokemonSchema } from '@repo/types/pokemon';
+import { ErrorResponseSchema, PokemonIdParamSchema, PokemonListQuerySchema } from '@repo/types/pokemon-request';
 import { getPokemon, getPokemonById } from '@/features/pokemon/controllers/pokemon.controller';
 
 export const pokemonRoutes = new OpenAPIHono();

@@ -1,4 +1,5 @@
-import type { EvolutionChain, EvolutionNode, EvolutionRequirement } from '@repo/types';
+import type { EvolutionNode, EvolutionRequirement } from '@repo/types/pokemon';
+import type { EvolutionChain } from '@repo/types/pokemon-external';
 
 const ARTWORK_BASE_URL = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork';
 const TRAILING_SLASH_RE = /\/$/;

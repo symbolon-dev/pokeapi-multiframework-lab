@@ -1,4 +1,4 @@
-import type { PokemonDetail } from '@repo/types';
+import type { PokemonDetail } from '@repo/types/pokemon';
 
 export default defineEventHandler(async (event) => {
     const id = getRouterParam(event, 'id');

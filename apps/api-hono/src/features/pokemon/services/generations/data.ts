@@ -1,6 +1,7 @@
-import type { GenerationData, Pokemon } from '@repo/types';
+import type { Pokemon } from '@repo/types/pokemon';
+import type { GenerationData } from '@repo/types/pokemon-external';
 
-import { GenerationSchema } from '@repo/types';
+import { GenerationSchema } from '@repo/types/pokemon-external';
 import { chunk } from 'lodash-es';
 import { BATCH_SIZE, fetchJson, POKEAPI_BASE_URL } from '@/features/pokemon/utils/fetcher';
 import { logger } from '@/lib/logger';

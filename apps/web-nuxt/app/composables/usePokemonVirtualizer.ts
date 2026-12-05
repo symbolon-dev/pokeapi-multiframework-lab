@@ -1,4 +1,4 @@
-import type { Pokemon } from '@repo/types';
+import type { Pokemon } from '@repo/types/pokemon';
 import { useVirtualizer } from '@tanstack/vue-virtual';
 
 export function usePokemonVirtualizer(

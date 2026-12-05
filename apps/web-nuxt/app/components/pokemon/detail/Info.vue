@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { PokemonDetail } from '@repo/types';
+import type { PokemonDetail } from '@repo/types/pokemon';
 import { Ruler, Weight } from '@lucide/vue';
 
 type Props = {

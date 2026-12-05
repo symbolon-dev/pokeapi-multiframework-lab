@@ -139,3 +139,15 @@ export const GenerationsResponseSchema = z.array(z.number()).openapi({
 	example: [1, 2, 3, 4, 5],
 	description: 'List of all Pokemon generations',
 });
+
+export type EvolutionRequirement = z.infer<typeof EvolutionRequirementSchema>;
+export type Pokemon = z.infer<typeof PokemonSchema>;
+export type DamageRelations = z.infer<typeof DamageRelationsSchema>;
+export type TypeData = z.infer<typeof TypeDataSchema>;
+export type TypeEffectivenessEntry = z.infer<typeof TypeEffectivenessEntrySchema>;
+export type TypeEffectiveness = z.infer<typeof TypeEffectivenessSchema>;
+export type PokemonPage = z.infer<typeof PokemonPageSchema>;
+export type PokemonDetail = z.infer<typeof PokemonDetailSchema>;
+export type QueryParams = z.infer<typeof QueryParamsSchema>;
+export type TypesResponse = z.infer<typeof TypesResponseSchema>;
+export type GenerationsResponse = z.infer<typeof GenerationsResponseSchema>;

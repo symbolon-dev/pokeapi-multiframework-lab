@@ -126,3 +126,9 @@ export const TypeDetailsApiSchema = z.object({
         no_damage_from: z.array(TypeReferenceSchema),
     }),
 }).openapi('TypeDetailsApi');
+
+export type GenerationData = z.infer<typeof GenerationSchema>;
+export type PokemonDetails = z.infer<typeof PokemonDetailsSchema>;
+export type PokemonSpecies = z.infer<typeof PokemonSpeciesSchema>;
+export type EvolutionChain = z.infer<typeof EvolutionChainSchema>;
+export type TypeDetailsApi = z.infer<typeof TypeDetailsApiSchema>;

@@ -1,4 +1,4 @@
-import type { Pokemon, QueryParams } from '@repo/types';
+import type { Pokemon, QueryParams } from '@repo/types/pokemon';
 
 import type { Context } from 'hono';
 import { queryPokemon } from '@/features/pokemon/services/pokemon/query';

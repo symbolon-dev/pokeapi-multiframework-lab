@@ -1,4 +1,4 @@
-import type { Pokemon, QueryParams } from '@repo/types';
+import type { Pokemon, QueryParams } from '@repo/types/pokemon';
 
 function matchesSearchTerm(pokemon: Pokemon, searchTerm: string): boolean {
     const term = searchTerm.toLowerCase();

@@ -1,4 +1,4 @@
-import type { TypeData } from '@repo/types';
+import type { TypeData } from '@repo/types/pokemon';
 
 export default defineEventHandler(async (event) => {
     const apiBaseUrl = useRuntimeConfig(event).apiBaseUrl;

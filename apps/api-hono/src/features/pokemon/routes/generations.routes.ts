@@ -1,5 +1,6 @@
 import { createRoute, OpenAPIHono } from '@hono/zod-openapi';
-import { ErrorResponseSchema, GenerationsResponseSchema } from '@repo/types';
+import { GenerationsResponseSchema } from '@repo/types/pokemon';
+import { ErrorResponseSchema } from '@repo/types/pokemon-request';
 import { getGenerations } from '@/features/pokemon/controllers/generations.controller';
 
 export const generationsRoutes = new OpenAPIHono();

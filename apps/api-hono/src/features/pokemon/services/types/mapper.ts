@@ -1,4 +1,5 @@
-import type { TypeData, TypeDetailsApi } from '@repo/types';
+import type { TypeData } from '@repo/types/pokemon';
+import type { TypeDetailsApi } from '@repo/types/pokemon-external';
 
 export function mapTypeDetails(apiData: TypeDetailsApi): TypeData {
     return {
