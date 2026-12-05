@@ -19,7 +19,7 @@ export default withNuxt(
                 semi: true,
             },
             formatters: true,
-            ignores: ['playwright.config.ts', 'vitest.config.ts'],
+            ignores: ['playwright.config.ts', 'vitest.config.ts', 'test-results/**', 'playwright-report/**'],
         },
         {
             name: 'project-strict',
