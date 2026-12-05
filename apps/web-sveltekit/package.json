@@ -10,7 +10,7 @@
         "dev": "vite dev",
         "lint": "eslint .",
         "lint:fix": "eslint . --fix",
-        "prepare": "pnpm run types && svelte-kit sync || echo ''",
+        "prepare": "pnpm run types && svelte-kit sync",
         "preview": "wrangler dev .svelte-kit/cloudflare/_worker.js",
         "typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
         "types": "wrangler types"
