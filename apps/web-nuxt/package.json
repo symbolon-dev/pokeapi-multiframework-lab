@@ -12,13 +12,13 @@
         "lint:fix": "eslint . --fix",
         "postinstall": "nuxt prepare",
         "preview": "nuxt preview",
-        "test": "vitest",
+        "test": "vitest run --passWithNoTests",
         "test:e2e": "vitest run --project e2e",
         "test:e2e:playwright": "playwright test",
         "test:nuxt": "vitest run --project nuxt",
-        "test:run": "vitest run",
+        "test:run": "vitest run --passWithNoTests",
         "test:unit": "vitest run --project unit",
-        "typecheck": "tsc --noEmit"
+        "typecheck": "tsc --noEmit && tsc --noEmit -p test/tsconfig.json"
     },
     "dependencies": {
         "@lucide/vue": "catalog:",
