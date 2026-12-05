@@ -62,7 +62,10 @@ export function createApp(pokemonCache: Pokemon[], typeCache: Record<string, Typ
     });
 
     // Health check
-    app.get('/health', c => c.json({ status: 'ok', timestamp: Date.now() }));
+    app.get('/health', c => c.json({
+        status: 'ok',
+        timestamp: Date.now(),
+    }));
 
     // Routes - more specific routes first to avoid catch-all /{id} matching
     app.route('/api/pokemon', typesRoutes);

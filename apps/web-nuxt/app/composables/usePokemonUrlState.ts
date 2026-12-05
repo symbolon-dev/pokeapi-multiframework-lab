@@ -3,7 +3,12 @@ import type { LocationQueryValue } from 'vue-router';
 import { useDebounceFn } from '@vueuse/core';
 import { useRoute, useRouter } from 'vue-router';
 
-const VALID_SORT_ORDERS: SortOrder[] = ['id-asc', 'id-desc', 'name-asc', 'name-desc'];
+const VALID_SORT_ORDERS: SortOrder[] = [
+    'id-asc',
+    'id-desc',
+    'name-asc',
+    'name-desc',
+];
 
 export function usePokemonUrlState() {
     const route = useRoute();
@@ -12,7 +17,9 @@ export function usePokemonUrlState() {
     function parseTypes(value: LocationQueryValue | LocationQueryValue[] | undefined): string[] {
         if (value == null)
             return [];
-        const types = typeof value === 'string' ? value.split(',') : value;
+        const types = typeof value === 'string'
+            ? value.split(',')
+            : value;
         return types.filter((t): t is string => typeof t === 'string' && t.length > 0).slice(0, 2);
     }
 
@@ -35,7 +42,9 @@ export function usePokemonUrlState() {
     }
 
     const searchTerm = ref<string>(
-        typeof route.query.search === 'string' ? route.query.search : '',
+        typeof route.query.search === 'string'
+            ? route.query.search
+            : '',
     );
 
     const selectedTypes = ref<string[]>(
@@ -70,7 +79,12 @@ export function usePokemonUrlState() {
     }, 300);
 
     watch(
-        [searchTerm, selectedTypes, generation, sortOrder],
+        [
+            searchTerm,
+            selectedTypes,
+            generation,
+            sortOrder,
+        ],
         updateUrl,
         { deep: true },
     );
@@ -78,7 +92,9 @@ export function usePokemonUrlState() {
     watch(
         () => route.query,
         (newQuery) => {
-            const newSearch = typeof newQuery.search === 'string' ? newQuery.search : '';
+            const newSearch = typeof newQuery.search === 'string'
+                ? newQuery.search
+                : '';
             if (searchTerm.value !== newSearch) {
                 searchTerm.value = newSearch;
             }

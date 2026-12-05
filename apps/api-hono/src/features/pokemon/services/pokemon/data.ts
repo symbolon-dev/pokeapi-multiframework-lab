@@ -22,7 +22,10 @@ async function fetchPokemon(url: string): Promise<PokemonDetails | undefined> {
         const data = await fetchJson(species.evolution_chain.url);
         const evolutions = EvolutionSchema.parse(data);
 
-        return { ...details, ...evolutions };
+        return {
+            ...details,
+            ...evolutions,
+        };
     }
     catch (error) {
         logger.warn({ error, url }, 'Error loading pokemon details');
@@ -34,7 +37,9 @@ export async function fetchPokemonBatch(speciesList: Array<{ name: string; url: 
     const results = await Promise.all(
         speciesList.map(async (species) => {
             const pokemon = await fetchPokemon(species.url);
-            return pokemon ? mapPokemonData(pokemon, generation) : undefined;
+            return pokemon
+                ? mapPokemonData(pokemon, generation)
+                : undefined;
         }),
     );
 

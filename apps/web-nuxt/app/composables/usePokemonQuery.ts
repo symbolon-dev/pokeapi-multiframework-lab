@@ -14,12 +14,29 @@ const SORT_MAP: Record<SortOrder, { sort: string; order: string }> = {
 
 function buildParams(filters: Filters, page: number): URLSearchParams {
     const entries: [string, string][] = [
-        ['page', String(page)],
-        ['limit', String(LIMIT)],
+        [
+            'page',
+            String(page),
+        ],
+        [
+            'limit',
+            String(LIMIT),
+        ],
         ['sort', filters.sort],
         ['order', filters.order],
-        ...(filters.name ? [['name', filters.name] as [string, string]] : []),
-        ...(filters.generation != null && filters.generation !== 'all' ? [['generation', String(filters.generation)] as [string, string]] : []),
+        ...(filters.name
+            ? [
+                    ['name', filters.name] as [string, string],
+                ]
+            : []),
+        ...(filters.generation != null && filters.generation !== 'all'
+            ? [
+                    [
+                        'generation',
+                        String(filters.generation),
+                    ] as [string, string],
+                ]
+            : []),
         ...filters.types.map((type): [string, string] => ['types', type]),
     ];
     return new URLSearchParams(entries);
@@ -48,7 +65,9 @@ export function usePokemonQuery(
         queryFn: async ({ pageParam = 1 }: { pageParam?: number }) =>
             $fetch<PokemonPage>(`/api/search?${buildParams(filters.value, pageParam)}`),
         getNextPageParam: lastPage =>
-            lastPage.page < lastPage.totalPages ? lastPage.page + 1 : undefined,
+            lastPage.page < lastPage.totalPages
+                ? lastPage.page + 1
+                : undefined,
         initialPageParam: 1,
         placeholderData: keepPreviousData,
         staleTime: 30_000, // 30 seconds

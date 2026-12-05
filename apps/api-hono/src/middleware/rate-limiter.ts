@@ -22,7 +22,10 @@ export function rateLimiter(options: RateLimiterOptions = {}) {
 
         requests = new Map<string, number[]>(
             Array.from(requests.entries())
-                .map(([ip, ts]): [string, number[]] => [ip, ts.filter(t => t > windowStart)])
+                .map(([ip, ts]): [string, number[]] => [
+                    ip,
+                    ts.filter(t => t > windowStart),
+                ])
                 .filter(([, ts]) => ts.length > 0),
         );
 

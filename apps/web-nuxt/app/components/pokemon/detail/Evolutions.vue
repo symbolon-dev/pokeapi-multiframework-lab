@@ -11,7 +11,14 @@ const props = defineProps<Props>();
 type FlatEvo = { node: EvolutionNode; level: number; isLast: boolean; parentIsLast: boolean[] };
 
 function flattenTree(node: EvolutionNode, level = 0, parentIsLast: boolean[] = []): FlatEvo[] {
-    const result: FlatEvo[] = [{ node, level, isLast: true, parentIsLast: [...parentIsLast] }];
+    const result: FlatEvo[] = [
+        {
+            node,
+            level,
+            isLast: true,
+            parentIsLast: [...parentIsLast],
+        },
+    ];
     for (let i = 0; i < node.children.length; i++) {
         const child = node.children[i];
         const isLast = i === node.children.length - 1;

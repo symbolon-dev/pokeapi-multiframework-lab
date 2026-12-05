@@ -6,7 +6,12 @@ import { usePokemonUrlState } from '../composables/usePokemonUrlState';
 const { searchTerm, selectedTypes, generation, sortOrder, hasNonDefaultValues, resetFilters } = usePokemonUrlState();
 
 const listResetKey = computed(() =>
-    [searchTerm.value, selectedTypes.value.join(','), generation.value, sortOrder.value].join('|'),
+    [
+        searchTerm.value,
+        selectedTypes.value.join(','),
+        generation.value,
+        sortOrder.value,
+    ].join('|'),
 );
 
 // Loaded on the client so the first page render never blocks on a cold API.

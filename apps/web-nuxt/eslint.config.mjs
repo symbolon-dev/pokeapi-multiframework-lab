@@ -19,7 +19,12 @@ export default withNuxt(
                 semi: true,
             },
             formatters: true,
-            ignores: ['playwright.config.ts', 'vitest.config.ts', 'test-results/**', 'playwright-report/**'],
+            ignores: [
+                'playwright.config.ts',
+                'vitest.config.ts',
+                'test-results/**',
+                'playwright-report/**',
+            ],
         },
         {
             name: 'project-strict',
@@ -44,9 +49,12 @@ export default withNuxt(
             },
             rules: {
                 ...tailwind.configs.stylistic.rules, // recommended has some issues with false positives, so using stylistic as a base
-                'better-tailwindcss/enforce-consistent-line-wrapping': ['warn', {
-                    indent: 4,
-                }],
+                'better-tailwindcss/enforce-consistent-line-wrapping': [
+                    'warn',
+                    {
+                        indent: 4,
+                    },
+                ],
             },
         },
     ),

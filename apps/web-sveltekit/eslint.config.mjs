@@ -47,9 +47,12 @@ export default antfu(
         },
         rules: {
             ...tailwind.configs.stylistic.rules, // recommended has some issues with false positives, so using stylistic as a base
-            'better-tailwindcss/enforce-consistent-line-wrapping': ['warn', {
-                indent: 4,
-            }],
+            'better-tailwindcss/enforce-consistent-line-wrapping': [
+                'warn',
+                {
+                    indent: 4,
+                },
+            ],
         },
     },
 );

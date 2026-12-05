@@ -5,7 +5,9 @@ import { mapEvolutionChain } from './evolution';
 
 export async function mapPokemonData(parsed: PokemonDetails, generation: number): Promise<Pokemon> {
     const artworkUrl = parsed.sprites.other['official-artwork'].front_default;
-    const dominantColor = (artworkUrl != null) ? await extractDominantColor(artworkUrl) : undefined;
+    const dominantColor = (artworkUrl != null)
+        ? await extractDominantColor(artworkUrl)
+        : undefined;
 
     return {
         id: parsed.id,

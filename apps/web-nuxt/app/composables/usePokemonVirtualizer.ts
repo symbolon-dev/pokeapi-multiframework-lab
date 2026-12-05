@@ -17,7 +17,9 @@ export function usePokemonVirtualizer(
     const columnWidth = computed(() => containerWidth.value / lanes.value);
 
     const virtualizer = useVirtualizer(computed(() => ({
-        count: hasNextPage.value ? allPokemon.value.length + 1 : allPokemon.value.length,
+        count: hasNextPage.value
+            ? allPokemon.value.length + 1
+            : allPokemon.value.length,
         getScrollElement: () => parentRef.value,
         estimateSize: () => columnWidth.value + 48,
         overscan: 6,

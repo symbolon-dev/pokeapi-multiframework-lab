@@ -16,7 +16,9 @@ function isGeneration(pokemon: Pokemon, generation: number): boolean {
 }
 
 function sortPokemon(pokemonList: Pokemon[], field: 'id' | 'name', direction: 'asc' | 'desc' = 'asc'): Pokemon[] {
-    const multiplier = direction === 'desc' ? -1 : 1;
+    const multiplier = direction === 'desc'
+        ? -1
+        : 1;
     return [...pokemonList].sort((a, b) => {
         if (field === 'name')
             return a.name.localeCompare(b.name) * multiplier;
@@ -35,7 +37,9 @@ export function queryPokemon(params: QueryParams) {
         }
 
         if (types !== undefined) {
-            const typesArray = Array.isArray(types) ? types : [types];
+            const typesArray = Array.isArray(types)
+                ? types
+                : [types];
             if (typesArray.length > 0) {
                 result = result.filter(pokemon => hasAllTypes(pokemon, typesArray));
             }

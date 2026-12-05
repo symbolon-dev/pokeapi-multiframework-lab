@@ -89,7 +89,10 @@ export default defineNuxtConfig({
     },
 
     vite: {
-        plugins: [tailwindcss(), svgLoader()],
+        plugins: [
+            tailwindcss(),
+            svgLoader(),
+        ],
         build: {
             sourcemap: false,
         },

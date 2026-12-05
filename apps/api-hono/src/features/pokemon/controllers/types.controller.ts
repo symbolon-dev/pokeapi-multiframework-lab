@@ -15,9 +15,11 @@ export function getTypes(c: Context): any {
     if (!validation.valid)
         return validation.response;
 
-    const types = [...new Set(
-        pokemonCache.flatMap(p => p.types),
-    )].sort();
+    const types = [
+        ...new Set(
+            pokemonCache.flatMap(p => p.types),
+        ),
+    ].sort();
 
     return c.json(types, 200);
 }

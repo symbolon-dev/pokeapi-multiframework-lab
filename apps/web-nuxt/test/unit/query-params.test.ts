@@ -10,8 +10,12 @@ describe('toParamTuples', () => {
     });
 
     it('serializes scalar query values', () => {
-        expect(toParamTuples('generation', 1)).toEqual([['generation', '1']]);
-        expect(toParamTuples('sort', 'name')).toEqual([['sort', 'name']]);
+        expect(toParamTuples('generation', 1)).toEqual([
+            ['generation', '1'],
+        ]);
+        expect(toParamTuples('sort', 'name')).toEqual([
+            ['sort', 'name'],
+        ]);
     });
 
     it('omits empty query values', () => {

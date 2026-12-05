@@ -14,9 +14,11 @@ export function getGenerations(c: Context): any {
     if (!validation.valid)
         return validation.response;
 
-    const generations = [...new Set(
-        pokemonCache.map(p => p.generation),
-    )].sort((a, b) => a - b);
+    const generations = [
+        ...new Set(
+            pokemonCache.map(p => p.generation),
+        ),
+    ].sort((a, b) => a - b);
 
     return c.json(generations, 200);
 }

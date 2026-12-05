@@ -16,7 +16,9 @@ function getEventQuery(event: unknown): Record<string, string | string[]> {
         ?? source.path
         ?? '';
     const queryIndex = requestUrl.indexOf('?');
-    const search = queryIndex === -1 ? '' : requestUrl.slice(queryIndex + 1);
+    const search = queryIndex === -1
+        ? ''
+        : requestUrl.slice(queryIndex + 1);
 
     const query: Record<string, string | string[]> = {};
     for (const [key, value] of new URLSearchParams(search)) {
