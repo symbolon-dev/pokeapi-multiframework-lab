@@ -28,6 +28,9 @@
     },
     "devDependencies": {
         "@antfu/eslint-config": "catalog:",
+        "@babel/core": "catalog:",
+        "@eslint-react/eslint-plugin": "catalog:",
+        "@rolldown/plugin-babel": "catalog:",
         "@tailwindcss/typography": "catalog:",
         "@tanstack/devtools-vite": "catalog:",
         "@tanstack/eslint-plugin-query": "catalog:",

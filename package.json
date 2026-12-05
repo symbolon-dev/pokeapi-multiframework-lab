@@ -24,9 +24,9 @@
     },
     "devDependencies": {
         "husky": "^9.1.7",
-        "lint-staged": "^16.2.7"
+        "lint-staged": "^17.6.3"
     },
     "dependencies": {
-        "esbuild": "^0.28.0"
+        "esbuild": "^0.28.2"
     }
 }
